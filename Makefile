@@ -28,22 +28,35 @@ OPT   +=  -DNO64BITID    # switch this on if you want normal 32-bit IDs
 
 OPTIONS =  $(OPT)
 
+###########################################################################
+# typical mac setup 
+###########################################################################
+#FFTW_INCL = -I/opt/homebrew/opt/fftw/include
+#FFTW_LIBS = -L/opt/homebrew/opt/fftw/lib
+#
+#GSL_LIBS = -L/opt/homebrew/opt/gsl/lib
+#GSL_INCL = -I/opt/homebrew/opt/gsl/include
+#
+#CC       =  gcc #/user/bin/gcc 
+##MPICHLIB = -L/usr/mpi/gcc/openmpi-1.2.2-1/lib64 -lmpi
+#MPICHLIB = -L/opt/homebrew/Cellar/open-mpi/5.0.9/lib -lmpi 
+#MPI_INCL = -I/opt/homebrew/Cellar/open-mpi/5.0.9/include
 
-FFTW_INCL = -I/opt/homebrew/opt/fftw/include
-FFTW_LIBS = -L/opt/homebrew/opt/fftw/lib
+###########################################################################
+# TACC
+###########################################################################
+FFTW_INCL = -I${TACC_FFTW3_INC}
+FFTW_LIBS = -L${TACC_FFTW3_LIB}
 
-GSL_LIBS = -L/opt/homebrew/opt/gsl/lib
-GSL_INCL = -I/opt/homebrew/opt/gsl/include
+GSL_LIBS = -L${TACC_GSL_LIB}
+GSL_INCL = -I${TACC_GSL_INC}
 
-
-CC       =  gcc #/user/bin/gcc 
-#MPICHLIB = -L/usr/mpi/gcc/openmpi-1.2.2-1/lib64 -lmpi
-MPICHLIB = -L/opt/homebrew/Cellar/open-mpi/5.0.9/lib -lmpi 
-MPI_INCL = -I/opt/homebrew/Cellar/open-mpi/5.0.9/include
+CC       =  mpicc #/user/bin/gcc 
+MPICHLIB = -L${TACC_IMPI_LIB} # -lmpi
+MPI_INCL = -I${TACC_IMPI_INC}
+###########################################################################
 
 OPTIMIZE =   -O3 -g    # optimization and warning flags (default)
-
-
 
 #ifeq ($(SYSTYPE),"Paco")
 #CC       =  gcc     # sets the C-compiler
@@ -57,11 +70,9 @@ OPTIMIZE =   -O3 -g    # optimization and warning flags (default)
 #MPI_INCL = -I/Users/fvillaescusa/Software/openmpi-3.0.0_lib/include
 #endif
 
-
-
 FFTW_LIB =  $(FFTW_LIBS) -lfftw3_mpi -lfftw3
 
-LIBS   =   -lm  $(MPICHLIB)  $(FFTW_LIB)  $(GSL_LIBS)  -lgsl -lgslcblas
+LIBS   =   -lm  $(MPICHLIB) $(FFTW_LIB)  $(GSL_LIBS)  -lgsl -lgslcblas
 
 CFLAGS =   $(OPTIONS)  $(OPTIMIZE)  $(FFTW_INCL) $(GSL_INCL) $(MPI_INCL)
 
@@ -74,6 +85,3 @@ $(OBJS): $(INCL)
 .PHONY : clean
 clean:
 	rm -f $(OBJS) $(EXEC)
-
-
-

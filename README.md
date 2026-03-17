@@ -94,3 +94,16 @@ Phases contains a float with the value of the phase (no units)
 The Pk_library.pyx of the Pylians library contain a routine (Pk_NGenIC_IC_field)
 to compute the Pk from these files
 ```
+
+## Common compile situations
+
+*TACC*
+be sure to load the following modules 
+``` bash
+module load intel
+module load impi
+module load fftw3
+module load gsl 
+```
+Then use the following the INC and LIB specified under TACC
+
